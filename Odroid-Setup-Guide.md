@@ -149,3 +149,38 @@ catkin_make
 echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 ```
+
+## Odroid Desktop no launch bar fix: source: https://ubuntuforums.org/showthread.php?t=2337119
+```
+1) Open a hard terminal again using [Crtl]+[Alt]+[F1] - and log in if necessary
+2) $ cd ~/.config/dconf
+3) $ rm user
+4) $ cp user.bak user
+5) $ kill -9 -1
+
+
+# Terpcopter-Vision
+- Start the drone and ssh into odroid `ssh odroid@192.168.1.88` and password `odroid`
+- Launch the camera node from the odroid 
+```
+roslaunch terpcopter_driver terpcopter_camera_node.launch
+```
+- To run vision algorithms download the Terpcopter-vision folder and extract the src file in a catkin workspace and make using `catkin_make`
+- Then run the perception using 
+```
+rosrun camera_package cameraSub.py
+
+## No IMU Data fix: 
+
+When a camera is connected mavros is not able to pull topics from pixhawk due to usb port issue. To fix: 
+
+1. Unplug all usb connections from Odroid
+2. Plug pixhawk usb and launch mavors
+3. Now connect rest of the usb's back
+
+# Links for SD Card cloning
+
+Resize and clone in linux: 
+1) http://www.knight-of-pi.org/how-to-shrink-raspberry-pi-sd-card-images-with-gparted-and-dd/
+2) https://askubuntu.com/questions/227924/sd-card-cloning-using-the-dd-command
+3) https://www.cyberciti.biz/faq/linux-unix-dd-command-show-progress-while-coping/
