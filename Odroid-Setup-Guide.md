@@ -86,11 +86,11 @@ source devel/setup.bash
 - Download Terpcopter software (in home directory)
 ```
 cd ~
-git clone https://github.com/UMD-AMAV/Terpcopter3.0.git
+git clone https://github.com/UMD-AMAV/Terpcopter5.0.git
 ```
 - Copy the "Odroid" folder from the home directory to the workspace "src" folder
 ```
-cp -r ~/Terpcopter3.0/Odroid/* ~/catkin_ws/src
+cp -r ~/Terpcopter5.0/onboard/ROS_Interface/Custom Messages/* ~/catkin_ws/src
 ```
 - Build the packages
 ```
